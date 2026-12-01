@@ -17,13 +17,11 @@ h1{font-size:2rem;color:var(--accent);border-bottom:1px solid var(--border);padd
 .author-name{font-weight:700;letter-spacing:.4px}
 .subtitle{color:var(--muted);text-align:center}
 
-/* НОВЫЕ КНОПКИ */
+/* КНОПКИ */
 .funnel-actions{display:flex;justify-content:center;gap:1rem;margin-top:1.2rem;flex-wrap:wrap}
 .action-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.4rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.2s;border:1px solid var(--border)}
 .action-btn.primary{background:#238636;color:#fff;border-color:#2ea043}
 .action-btn.primary:hover{background:#2ea043;transform:translateY(-1px)}
-.action-btn.secondary{background:#161b22;color:var(--text)}
-.action-btn.secondary:hover{border-color:var(--accent);transform:translateY(-1px)}
 .action-btn svg{width:18px;height:18px;fill:currentColor}
 /* -------------- */
 
@@ -67,16 +65,11 @@ th{color:var(--muted);font-size:.75rem;letter-spacing:.04em}
     <div class="author-ribbon">🎗️</div>
     <div class="author-name">Mikheil Jorbenadze, PhD</div>
     <p class="subtitle">Dinucleotide Distribution Index</p>
-    
-    <!-- ВСТАВЬТЕ СВОИ ССЫЛКИ ЗДЕСЬ -->
+
     <div class="funnel-actions">
         <a href="https://www.academia.edu" target="_blank" rel="noopener" class="action-btn primary">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
           <span data-i18n="btnArticle">Читать статью</span>
-        </a>
-        <a href="https://github.com" target="_blank" rel="noopener" class="action-btn secondary">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          <span data-i18n="btnGithub">Скачать код</span>
         </a>
     </div>
   </header>
@@ -125,27 +118,27 @@ const COLORS={A:"#3fb950",C:"#58a6ff",G:"#d29922",T:"#f85149"};
 const COMPLEMENT={A:"T",T:"A",C:"G",G:"C"};
 const I18N={
 "en-uk":{
-title:"DDI-16 Calculator",btnArticle:"Read Article",btnGithub:"Get Code",
+title:"DDI-16 Calculator",btnArticle:"Read Article",
 subtitle:"Dinucleotide Distribution Index — quantitative assessment of dinucleotide distribution in DNA sequences.",inputTitle:"Enter DNA sequence",placeholder:"Example: ATGCGTACGTTAGCC",calcBtn:"Calculate DDI-16",scoreLabel:"DDI-16:",detailsTitle:"Breakdown by 16 pairs",thPair:"Pair",thObserved:"Observed",thExpected:"Expected",thDelta:"Delta",chartTitle:"Deviation chart",dnaTitle:"Sequence visualisation",notice:"Research measure of dinucleotide distribution. DDI-16 alone is not a validated test for radiation exposure, a diagnostic tool, or proof of DNA damage. Interpretation requires control samples and experimental validation.",
 errors:{empty:"Empty sequence.",invalid:"Invalid characters. Only A, C, G and T are allowed.",short:"Sequence too short (minimum 2 bases)."},
 interp:{title:"Interpretation",low:"Lower numerical deviation under the current calculation model. This is not evidence that radiation effects are absent.",moderate:"Intermediate numerical deviation. Compare with suitable control sequences.",high:"Higher numerical deviation. Investigate sequence composition, sample context and technical factors.",critical:"Very high numerical deviation under this model. Independent analysis and validation are required."}},
 "en-us":{
-title:"DDI-16 Calculator",btnArticle:"Read Article",btnGithub:"Get Code",
+title:"DDI-16 Calculator",btnArticle:"Read Article",
 subtitle:"Dinucleotide Distribution Index — quantitative assessment of dinucleotide distribution in DNA sequences.",inputTitle:"Enter DNA sequence",placeholder:"Example: ATGCGTACGTTAGCC",calcBtn:"Calculate DDI-16",scoreLabel:"DDI-16:",detailsTitle:"Breakdown by 16 pairs",thPair:"Pair",thObserved:"Observed",thExpected:"Expected",thDelta:"Delta",chartTitle:"Deviation chart",dnaTitle:"Sequence visualization",notice:"Research measure of dinucleotide distribution. DDI-16 alone is not a validated test for radiation exposure, a diagnostic tool, or proof of DNA damage. Interpretation requires control samples and experimental validation.",
 errors:{empty:"Empty sequence.",invalid:"Invalid characters. Only A, C, G and T are allowed.",short:"Sequence too short (minimum 2 bases)."},
 interp:{title:"Interpretation",low:"Lower numerical deviation under the current calculation model. This is not evidence that radiation effects are absent.",moderate:"Intermediate numerical deviation. Compare with suitable control sequences.",high:"Higher numerical deviation. Investigate sequence composition, sample context and technical factors.",critical:"Very high numerical deviation under this model. Independent analysis and validation are required."}},
 fr:{
-title:"Calculateur DDI-16",btnArticle:"Lire l'article",btnGithub:"Obtenir le code",
+title:"Calculateur DDI-16",btnArticle:"Lire l'article",
 subtitle:"Indice de distribution des dinucléotides — évaluation quantitative de leur distribution dans les séquences d’ADN.",inputTitle:"Entrez la séquence d’ADN",placeholder:"Exemple : ATGCGTACGTTAGCC",calcBtn:"Calculer le DDI-16",scoreLabel:"DDI-16 :",detailsTitle:"Détail des 16 paires",thPair:"Paire",thObserved:"Observée",thExpected:"Attendue",thDelta:"Écart",chartTitle:"Graphique des écarts",dnaTitle:"Visualisation de la séquence",notice:"Indicateur de recherche de la distribution des dinucléotides. Le DDI-16 seul n’est pas un test validé d’exposition aux rayonnements, un outil diagnostique ou une preuve de dommages à l’ADN. Une validation expérimentale est nécessaire.",
 errors:{empty:"Séquence vide.",invalid:"Caractères invalides. Seuls A, C, G et T sont autorisés.",short:"Séquence trop courte (minimum 2 bases)."},
 interp:{title:"Interprétation",low:"Écart numérique faible selon le modèle actuel. Cela ne prouve pas l’absence d’effets des rayonnements.",moderate:"Écart numérique intermédiaire. Comparez avec des séquences témoins appropriées.",high:"Écart numérique élevé. Examinez la composition et le contexte de l’échantillon.",critical:"Écart numérique très élevé. Une analyse indépendante et une validation sont nécessaires."}},
 ru:{
-title:"DDI-16 Calculator",btnArticle:"Читать статью",btnGithub:"Скачать код",
+title:"DDI-16 Calculator",btnArticle:"Читать статью",
 subtitle:"Dinucleotide Distribution Index — количественная оценка распределения динуклеотидов в последовательности ДНК.",inputTitle:"Введите последовательность ДНК",placeholder:"Пример: ATGCGTACGTTAGCC",calcBtn:"Рассчитать DDI-16",scoreLabel:"DDI-16:",detailsTitle:"Детализация по 16 парам",thPair:"Пара",thObserved:"Наблюдаемая",thExpected:"Ожидаемая",thDelta:"Отклонение",chartTitle:"Диаграмма отклонений",dnaTitle:"Визуализация последовательности",notice:"Исследовательский показатель распределения динуклеотидов. Сам по себе DDI-16 не является валидированным тестом радиационного воздействия, диагностическим инструментом или доказательством повреждения ДНК. Для интерпретации необходимы контрольные образцы и экспериментальная валидация.",
 errors:{empty:"Пустая последовательность.",invalid:"Недопустимые символы. Разрешены только A, C, G, T.",short:"Последовательность слишком короткая (нужно минимум 2 основания)."},
 interp:{title:"Интерпретация",low:"Низкое числовое отклонение в рамках текущей модели расчёта. Это не доказывает отсутствие радиационных эффектов.",moderate:"Промежуточное числовое отклонение. Сравните результат с подходящими контрольными последовательностями.",high:"Повышенное числовое отклонение. Следует изучить состав последовательности, контекст образца и технические факторы.",critical:"Очень высокое числовое отклонение в рамках этой модели. Требуются независимый анализ и валидация."}},
 zh:{
-title:"DDI-16 计算器",btnArticle:"阅读文章",btnGithub:"获取代码",
+title:"DDI-16 计算器",btnArticle:"阅读文章",
 subtitle:"二核苷酸分布指数——定量评估 DNA 序列中的二核苷酸分布。",inputTitle:"输入 DNA 序列",placeholder:"示例：ATGCGTACGTTAGCC",calcBtn:"计算 DDI-16",scoreLabel:"DDI-16：",detailsTitle:"16 种配对明细",thPair:"配对",thObserved:"观测值",thExpected:"期望值",thDelta:"偏差",chartTitle:"偏差图表",dnaTitle:"序列可视化",notice:"二核苷酸分布研究指标。DDI-16 本身不是经过验证的辐射暴露检测、诊断工具或 DNA 损伤证据；解释结果需要对照样本和实验验证。",
 errors:{empty:"序列为空。",invalid:"无效字符。仅允许 A、C、G、T。",short:"序列过短（至少需要 2 个碱基）。"},
 interp:{title:"结果解释",low:"根据当前计算模型，数值偏差较低；这不能证明不存在辐射效应。",moderate:"数值偏差处于中间水平。请与适当的对照序列比较。",high:"数值偏差较高。建议检查序列组成、样本背景和技术因素。",critical:"根据当前模型，数值偏差很高。需要独立分析和验证。"}}
