@@ -1,399 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DDI-16 Calculator | Jorbenadze Research</title>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Color palette based on Radiation Dose Tracker 5 */
-        :root {
-            --bg-main: #0f172a; /* Dark slate blue */
-            --bg-card: #1e293b; /* Slightly lighter slate */
-            --text-main: #f8fafc; /* Off-white */
-            --text-muted: #94a3b8; /* Muted gray-blue */
-            --accent-teal: #0ea5e9; /* Teal blue (like the site's buttons) */
-            --accent-teal-hover: #0284c7;
-            --accent-gold: #eab308; /* Gold for warnings/highlights */
-            --accent-red: #ef4444; /* Red for cancer icon */
-            --border-color: #334155;
-            --input-bg: #0f172a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1117">
+<title>DDI-16 Calculator — Mikheil Jorbenadze, PhD</title>
+<style>
+:root{--bg:#0d1117;--text:#c9d1d9;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;--border:#30363d;--danger:#f85149;--warn:#d29922;--A:#3fb950;--C:#58a6ff;--G:#d29922;--T:#f85149}
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1rem;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.container{max-width:900px;margin:auto}
+.brand-header{text-align:center;margin-bottom:1.5rem}
+.radiation-symbol{font-size:3.5rem;line-height:1.3}
+h1{font-size:2rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.5rem;margin:.2rem 0 .4rem}
+.author-ribbon{font-size:1.25rem;margin:.2rem}
+.author-name{font-weight:700;letter-spacing:.4px}
+.subtitle{color:var(--muted);text-align:center}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
+/* НОВЫЕ КНОПКИ */
+.funnel-actions{display:flex;justify-content:center;gap:1rem;margin-top:1.2rem;flex-wrap:wrap}
+.action-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.6rem 1.4rem;border-radius:8px;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.2s;border:1px solid var(--border)}
+.action-btn.primary{background:#238636;color:#fff;border-color:#2ea043}
+.action-btn.primary:hover{background:#2ea043;transform:translateY(-1px)}
+.action-btn.secondary{background:#161b22;color:var(--text)}
+.action-btn.secondary:hover{border-color:var(--accent);transform:translateY(-1px)}
+.action-btn svg{width:18px;height:18px;fill:currentColor}
+/* -------------- */
 
-        .container {
-            background-color: var(--bg-card);
-            max-width: 900px;
-            width: 100%;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            border: 1px solid var(--border-color);
-        }
-
-        /* Header Section */
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .header h1 {
-            color: var(--text-main);
-            margin: 0 0 10px 0;
-            font-size: 2em;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .icon-radiation { color: var(--accent-gold); }
-        .icon-cancer { color: var(--accent-red); }
-
-        .author-info {
-            color: var(--accent-teal);
-            font-size: 1.1em;
-            font-weight: bold;
-            margin: 5px 0;
-        }
-
-        .orcid-info {
-            color: var(--text-muted);
-            font-size: 0.9em;
-            margin: 0;
-        }
-
-        .formula-box {
-            background-color: var(--bg-main);
-            border-left: 4px solid var(--accent-teal);
-            padding: 15px;
-            margin-bottom: 25px;
-            text-align: center;
-            font-size: 1.3em;
-            font-family: 'Times New Roman', Times, serif;
-            color: var(--text-main);
-        }
-
-        .instruction-text {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95em;
-            margin-bottom: 20px;
-        }
-
-        /* Input Grid */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .dinucleotide-group {
-            background: var(--bg-main);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .dinucleotide-label {
-            font-weight: bold;
-            font-size: 1.2em;
-            margin-bottom: 8px;
-            color: var(--accent-teal);
-            display: block;
-        }
-
-        .input-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .input-wrapper {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .input-wrapper label {
-            font-size: 0.75em;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-            text-align: left;
-        }
-
-        input[type="number"] {
-            width: 100%;
-            padding: 8px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 4px;
-            color: var(--text-main);
-            font-size: 0.9em;
-            box-sizing: border-box;
-        }
-
-        input[type="number"]:focus {
-            outline: none;
-            border-color: var(--accent-teal);
-            box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
-        }
-
-        /* Controls */
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        button {
-            padding: 12px 24px;
-            font-size: 1em;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: bold;
-        }
-
-        .btn-calc {
-            background-color: var(--accent-teal);
-            color: white;
-            flex: 1;
-            justify-content: center;
-        }
-
-        .btn-calc:hover {
-            background-color: var(--accent-teal-hover);
-        }
-
-        .btn-clear {
-            background-color: transparent;
-            color: var(--text-muted);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-clear:hover {
-            background-color: rgba(255, 255, 255, 0.05);
-            color: var(--text-main);
-        }
-
-        /* Result Box */
-        .result-box {
-            background: var(--bg-main);
-            border: 1px solid var(--accent-teal);
-            padding: 25px;
-            border-radius: 8px;
-            text-align: center;
-            display: none;
-            animation: fadeIn 0.5s;
-            margin-top: 20px;
-        }
-
-        .result-box h3 {
-            margin: 0 0 15px 0;
-            font-size: 1.2em;
-            color: var(--text-muted);
-        }
-
-        .result-value {
-            font-size: 3.5em;
-            font-weight: bold;
-            color: var(--accent-teal);
-            margin: 0;
-            text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
-        }
-
-        .result-text {
-            margin-top: 15px;
-            font-size: 1em;
-            color: var(--text-main);
-            line-height: 1.5;
-        }
-
-        .warning-box {
-            color: var(--accent-gold);
-            background-color: rgba(234, 179, 8, 0.1);
-            border-left: 3px solid var(--accent-gold);
-            padding: 10px;
-            font-size: 0.9em;
-            margin-top: 15px;
-            display: none;
-            text-align: left;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .grid { grid-template-columns: repeat(2, 1fr); }
-            .header h1 { font-size: 1.5em; }
-        }
-        @media (max-width: 480px) {
-            .grid { grid-template-columns: 1fr; }
-            .controls { flex-direction: column; }
-            .btn-calc, .btn-clear { width: 100%; justify-content: center; }
-        }
-    </style>
+.lang-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1.5rem;justify-content:center}
+.lang-btn{padding:.45rem .8rem;background:#161b22;color:var(--muted);border:1px solid var(--border);border-radius:999px;cursor:pointer}
+.lang-btn.active{background:#1f6feb22;color:var(--accent);border-color:#1f6feb55;font-weight:700}
+h2{font-size:1.3rem;margin-top:2rem;border-bottom:1px solid var(--border);padding-bottom:.3rem}
+textarea{width:100%;min-height:120px;background:#161b22;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:1rem;font: .95rem ui-monospace,monospace;resize:vertical}
+button.calc{margin-top:1rem;padding:.7rem 1.4rem;background:#238636;color:white;border:0;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer}
+button.calc:hover{background:#2ea043}
+.score-box,.chart-wrap,.dna-wrap,.interpretation{margin-top:1.5rem;padding:1rem 1.2rem;background:#161b22;border:1px solid var(--border);border-radius:8px}
+.score-box{font-size:1.2rem}.score-value{font-size:2rem;font-weight:700;color:var(--green)}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.9rem}
+th,td{padding:.5rem .7rem;border-bottom:1px solid var(--border);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:.75rem;letter-spacing:.04em}
+.delta-pos{color:var(--green)}.delta-neg{color:var(--danger)}
+.chart-wrap h3,.dna-wrap h3{margin:0 0 1rem;color:var(--muted);font-size:1rem}
+.chart{display:flex;align-items:stretch;gap:4px;height:220px;border-bottom:1px solid var(--border);overflow-x:auto}
+.bar-col{flex:1;min-width:25px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.bar{width:100%;min-height:1px;border-radius:3px 3px 0 0}.bar.pos{background:var(--green)}.bar.neg{background:var(--danger)}
+.bar-label{font-size:.7rem;color:var(--muted);font-family:monospace;margin-top:.3rem}
+.bar-value{font-size:.62rem;color:var(--text);font-family:monospace;white-space:nowrap}
+.dna-scroll{max-height:520px;overflow-y:auto}.dna-svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem;color:var(--muted);font-size:.8rem}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.3rem}
+.l-A:before{background:var(--A)}.l-C:before{background:var(--C)}.l-G:before{background:var(--G)}.l-T:before{background:var(--T)}
+.interpretation{border-left:4px solid var(--accent)}.interpretation h3{margin:.1rem 0 .4rem}.interpretation.low{border-left-color:var(--green)}.interpretation.moderate{border-left-color:var(--accent)}.interpretation.high{border-left-color:var(--warn)}.interpretation.critical{border-left-color:var(--danger)}
+.error{margin-top:1rem;padding:.8rem 1rem;background:#f8514922;border:1px solid #f8514955;border-radius:8px;color:var(--danger)}
+.hidden{display:none!important}
+.notice{margin-top:1rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:.85rem}
+.footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:600px){body{padding:1rem .7rem}h1{font-size:1.6rem}table{font-size:.78rem}th,td{padding:.45rem .3rem}}
+</style>
 </head>
 <body>
-
 <div class="container">
-    <div class="header">
-        <h1>
-            <i class="fas fa-radiation icon-radiation"></i>
-            DDI-16 Calculator
-            <i class="fas fa-ribbon icon-cancer"></i>
-        </h1>
-        <p class="author-info">Mikheil Jorbenadze, PhD</p>
-        <p class="orcid-info">ORCID: 0009-0004-3914-1959</p>
-    </div>
-
-    <div class="formula-box">
-        DDI-16 = ½ &Sigma; |p<sub>i</sub> - q<sub>i</sub>|
-    </div>
-
-    <p class="instruction-text">
-        Enter the frequencies (as decimals, e.g., 0.05) for normal (p) and tumor (q) DNA.<br>
-        The sum of all 'p' values must equal 1.0, and the sum of all 'q' values must equal 1.0.
-    </p>
-
-    <div class="grid" id="inputGrid">
-        <!-- JavaScript will populate this -->
-    </div>
-
-    <div class="controls">
-        <button class="btn-clear" onclick="clearInputs()"><i class="fas fa-trash"></i> Clear All</button>
-        <button class="btn-calc" onclick="calculateDDI()"><i class="fas fa-calculator"></i> Calculate DDI-16</button>
-    </div>
+  <header class="brand-header">
+    <div class="radiation-symbol" aria-label="Radiation symbol">☢️</div>
+    <h1>DDI-16 Calculator</h1>
+    <div class="author-ribbon">🎗️</div>
+    <div class="author-name">Mikheil Jorbenadze, PhD</div>
+    <p class="subtitle">Dinucleotide Distribution Index</p>
     
-    <div class="warning-box" id="warningMsg">
-        <i class="fas fa-exclamation-triangle"></i> <strong>Warning:</strong> The sum of p<sub>i</sub> or q<sub>i</sub> does not equal 1.0. Result may be inaccurate for real-world analysis.
+    <!-- ВСТАВЬТЕ СВОИ ССЫЛКИ ЗДЕСЬ -->
+    <div class="funnel-actions">
+        <a href="https://www.academia.edu" target="_blank" rel="noopener" class="action-btn primary">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM6 20V4h7v5h5v11H6z"/></svg>
+          <span data-i18n="btnArticle">Читать статью</span>
+        </a>
+        <a href="https://github.com" target="_blank" rel="noopener" class="action-btn secondary">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          <span data-i18n="btnGithub">Скачать код</span>
+        </a>
+    </div>
+  </header>
+
+  <nav class="lang-bar" aria-label="Language">
+    <button class="lang-btn" data-lang="en-uk">English (UK)</button>
+    <button class="lang-btn" data-lang="en-us">English (US)</button>
+    <button class="lang-btn" data-lang="fr">Français</button>
+    <button class="lang-btn active" data-lang="ru">Русский</button>
+    <button class="lang-btn" data-lang="zh">中文</button>
+  </nav>
+
+  <p data-i18n="subtitle">Количественная оценка распределения динуклеотидов в последовательности ДНК.</p>
+  <h2 data-i18n="inputTitle">Введите последовательность ДНК</h2>
+  <textarea id="seqInput" data-i18n-placeholder="placeholder" placeholder="Пример: ATGCGTACGTTAGCC">ATGCGTACGTTAGCC</textarea>
+  <button class="calc" id="calcBtn" data-i18n="calcBtn">Рассчитать DDI-16</button>
+  <div id="errorBox" class="error hidden" role="alert"></div>
+
+  <section id="resultBox">
+    <div class="score-box"><span data-i18n="scoreLabel">DDI-16:</span> <span class="score-value" id="scoreValue">—</span></div>
+    <div id="interpretation" class="interpretation hidden"><h3 id="interpTitle">—</h3><p id="interpText">—</p></div>
+
+    <div class="dna-wrap">
+      <h3 data-i18n="dnaTitle">Визуализация последовательности</h3>
+      <div class="dna-scroll"><svg id="dnaSvg" class="dna-svg" viewBox="0 0 320 800" role="img" aria-label="DNA sequence illustration"></svg></div>
+      <div class="legend"><span class="l-A">A</span><span class="l-C">C</span><span class="l-G">G</span><span class="l-T">T</span></div>
     </div>
 
-    <div class="result-box" id="resultBox">
-        <h3>Resulting DDI-16 Index:</h3>
-        <p class="result-value" id="resultValue">0.0000</p>
-        <div class="result-text" id="resultInterpretation"></div>
-    </div>
+    <div class="chart-wrap"><h3 data-i18n="chartTitle">Диаграмма отклонений</h3><div class="chart" id="chart"></div></div>
+
+    <h2 data-i18n="detailsTitle">Детализация по 16 парам</h2>
+    <table>
+      <thead><tr><th data-i18n="thPair">Пара</th><th data-i18n="thObserved">Наблюдаемая</th><th data-i18n="thExpected">Ожидаемая</th><th data-i18n="thDelta">Отклонение</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </section>
+
+  <div class="notice" data-i18n="notice">Научно-исследовательский показатель распределения динуклеотидов. Сам по себе DDI-16 не является валидированным тестом радиационного воздействия, диагностическим инструментом или доказательством повреждения ДНК. Интерпретация требует контрольных образцов и экспериментальной валидации.</div>
+  <footer class="footer">DDI-16 · Reference implementation · 2026<br>© Mikheil Jorbenadze, PhD</footer>
 </div>
 
 <script>
-    const dinucleotides = ["AA", "AC", "AG", "AT", "CA", "CC", "CG", "CT", "GA", "GC", "GG", "GT", "TA", "TC", "TG", "TT"];
-
-    // Populate the grid
-    const grid = document.getElementById('inputGrid');
-    dinucleotides.forEach(d => {
-        const group = document.createElement('div');
-        group.className = 'dinucleotide-group';
-        
-        group.innerHTML = `
-            <span class="dinucleotide-label">${d}</span>
-            <div class="input-row">
-                <div class="input-wrapper">
-                    <label>p (Normal)</label>
-                    <input type="number" id="p_${d}" step="0.001" min="0" max="1" placeholder="0.000">
-                </div>
-                <div class="input-wrapper">
-                    <label>q (Tumor)</label>
-                    <input type="number" id="q_${d}" step="0.001" min="0" max="1" placeholder="0.000">
-                </div>
-            </div>
-        `;
-        grid.appendChild(group);
-    });
-
-    function calculateDDI() {
-        let sumP = 0;
-        let sumQ = 0;
-        let sumAbsDiff = 0;
-        let isEmpty = true;
-
-        dinucleotides.forEach(d => {
-            const pVal = parseFloat(document.getElementById(`p_${d}`).value) || 0;
-            const qVal = parseFloat(document.getElementById(`q_${d}`).value) || 0;
-
-            if (pVal > 0 || qVal > 0) isEmpty = false;
-
-            sumP += pVal;
-            sumQ += qVal;
-            sumAbsDiff += Math.abs(pVal - qVal);
-        });
-
-        const warning = document.getElementById('warningMsg');
-        if (Math.abs(sumP - 1.0) > 0.01 || Math.abs(sumQ - 1.0) > 0.01) {
-            warning.style.display = 'block';
-        } else {
-            warning.style.display = 'none';
-        }
-
-        if (isEmpty) {
-            alert("Please enter some values first.");
-            return;
-        }
-
-        const ddi = sumAbsDiff / 2;
-        
-        const resultBox = document.getElementById('resultBox');
-        const resultValue = document.getElementById('resultValue');
-        const resultText = document.getElementById('resultInterpretation');
-
-        resultValue.textContent = ddi.toFixed(4);
-        resultBox.style.display = 'block';
-
-        let interpretation = "";
-        if (ddi === 0) {
-            interpretation = "The normal and tumor distributions are completely identical.";
-        } else if (ddi < 0.05) {
-            interpretation = "Very low divergence. The sequences are highly similar, suggesting minimal genomic instability.";
-        } else if (ddi >= 0.05 && ddi < 0.15) {
-            interpretation = "Moderate divergence. Indicates noticeable shifts in dinucleotide frequencies, typical of early-stage genomic instability.";
-        } else if (ddi >= 0.15 && ddi < 0.3) {
-            interpretation = "High divergence. Represents significant alterations in the genomic landscape, characteristic of advanced malignant transformation.";
-        } else {
-            interpretation = "Extreme divergence. The dinucleotide compositions are vastly different (possibly an error in data entry, or entirely distinct organisms).";
-        }
-        
-        if (warning.style.display === 'block') {
-            interpretation += "<br><br><em style='color: var(--accent-gold);'>Note: Ensure your frequencies sum to 1.0 for accurate real-world analysis.</em>";
-        }
-
-        resultText.innerHTML = interpretation;
-        resultBox.scrollIntoView({ behavior: 'smooth', block: 'end' });
-    }
-
-    function clearInputs() {
-        dinucleotides.forEach(d => {
-            document.getElementById(`p_${d}`).value = "";
-            document.getElementById(`q_${d}`).value = "";
-        });
-        document.getElementById('resultBox').style.display = 'none';
-        document.getElementById('warningMsg').style.display = 'none';
-    }
+const PAIRS=["AA","AC","AG","AT","CA","CC","CG","CT","GA","GC","GG","GT","TA","TC","TG","TT"];
+const THRESHOLDS={low:.2,moderate:.4,high:.7};
+const COLORS={A:"#3fb950",C:"#58a6ff",G:"#d29922",T:"#f85149"};
+const COMPLEMENT={A:"T",T:"A",C:"G",G:"C"};
+const I18N={
+"en-uk":{
+title:"DDI-16 Calculator",btnArticle:"Read Article",btnGithub:"Get Code",
+subtitle:"Dinucleotide Distribution Index — quantitative assessment of dinucleotide distribution in DNA sequences.",inputTitle:"Enter DNA sequence",placeholder:"Example: ATGCGTACGTTAGCC",calcBtn:"Calculate DDI-16",scoreLabel:"DDI-16:",detailsTitle:"Breakdown by 16 pairs",thPair:"Pair",thObserved:"Observed",thExpected:"Expected",thDelta:"Delta",chartTitle:"Deviation chart",dnaTitle:"Sequence visualisation",notice:"Research measure of dinucleotide distribution. DDI-16 alone is not a validated test for radiation exposure, a diagnostic tool, or proof of DNA damage. Interpretation requires control samples and experimental validation.",
+errors:{empty:"Empty sequence.",invalid:"Invalid characters. Only A, C, G and T are allowed.",short:"Sequence too short (minimum 2 bases)."},
+interp:{title:"Interpretation",low:"Lower numerical deviation under the current calculation model. This is not evidence that radiation effects are absent.",moderate:"Intermediate numerical deviation. Compare with suitable control sequences.",high:"Higher numerical deviation. Investigate sequence composition, sample context and technical factors.",critical:"Very high numerical deviation under this model. Independent analysis and validation are required."}},
+"en-us":{
+title:"DDI-16 Calculator",btnArticle:"Read Article",btnGithub:"Get Code",
+subtitle:"Dinucleotide Distribution Index — quantitative assessment of dinucleotide distribution in DNA sequences.",inputTitle:"Enter DNA sequence",placeholder:"Example: ATGCGTACGTTAGCC",calcBtn:"Calculate DDI-16",scoreLabel:"DDI-16:",detailsTitle:"Breakdown by 16 pairs",thPair:"Pair",thObserved:"Observed",thExpected:"Expected",thDelta:"Delta",chartTitle:"Deviation chart",dnaTitle:"Sequence visualization",notice:"Research measure of dinucleotide distribution. DDI-16 alone is not a validated test for radiation exposure, a diagnostic tool, or proof of DNA damage. Interpretation requires control samples and experimental validation.",
+errors:{empty:"Empty sequence.",invalid:"Invalid characters. Only A, C, G and T are allowed.",short:"Sequence too short (minimum 2 bases)."},
+interp:{title:"Interpretation",low:"Lower numerical deviation under the current calculation model. This is not evidence that radiation effects are absent.",moderate:"Intermediate numerical deviation. Compare with suitable control sequences.",high:"Higher numerical deviation. Investigate sequence composition, sample context and technical factors.",critical:"Very high numerical deviation under this model. Independent analysis and validation are required."}},
+fr:{
+title:"Calculateur DDI-16",btnArticle:"Lire l'article",btnGithub:"Obtenir le code",
+subtitle:"Indice de distribution des dinucléotides — évaluation quantitative de leur distribution dans les séquences d’ADN.",inputTitle:"Entrez la séquence d’ADN",placeholder:"Exemple : ATGCGTACGTTAGCC",calcBtn:"Calculer le DDI-16",scoreLabel:"DDI-16 :",detailsTitle:"Détail des 16 paires",thPair:"Paire",thObserved:"Observée",thExpected:"Attendue",thDelta:"Écart",chartTitle:"Graphique des écarts",dnaTitle:"Visualisation de la séquence",notice:"Indicateur de recherche de la distribution des dinucléotides. Le DDI-16 seul n’est pas un test validé d’exposition aux rayonnements, un outil diagnostique ou une preuve de dommages à l’ADN. Une validation expérimentale est nécessaire.",
+errors:{empty:"Séquence vide.",invalid:"Caractères invalides. Seuls A, C, G et T sont autorisés.",short:"Séquence trop courte (minimum 2 bases)."},
+interp:{title:"Interprétation",low:"Écart numérique faible selon le modèle actuel. Cela ne prouve pas l’absence d’effets des rayonnements.",moderate:"Écart numérique intermédiaire. Comparez avec des séquences témoins appropriées.",high:"Écart numérique élevé. Examinez la composition et le contexte de l’échantillon.",critical:"Écart numérique très élevé. Une analyse indépendante et une validation sont nécessaires."}},
+ru:{
+title:"DDI-16 Calculator",btnArticle:"Читать статью",btnGithub:"Скачать код",
+subtitle:"Dinucleotide Distribution Index — количественная оценка распределения динуклеотидов в последовательности ДНК.",inputTitle:"Введите последовательность ДНК",placeholder:"Пример: ATGCGTACGTTAGCC",calcBtn:"Рассчитать DDI-16",scoreLabel:"DDI-16:",detailsTitle:"Детализация по 16 парам",thPair:"Пара",thObserved:"Наблюдаемая",thExpected:"Ожидаемая",thDelta:"Отклонение",chartTitle:"Диаграмма отклонений",dnaTitle:"Визуализация последовательности",notice:"Исследовательский показатель распределения динуклеотидов. Сам по себе DDI-16 не является валидированным тестом радиационного воздействия, диагностическим инструментом или доказательством повреждения ДНК. Для интерпретации необходимы контрольные образцы и экспериментальная валидация.",
+errors:{empty:"Пустая последовательность.",invalid:"Недопустимые символы. Разрешены только A, C, G, T.",short:"Последовательность слишком короткая (нужно минимум 2 основания)."},
+interp:{title:"Интерпретация",low:"Низкое числовое отклонение в рамках текущей модели расчёта. Это не доказывает отсутствие радиационных эффектов.",moderate:"Промежуточное числовое отклонение. Сравните результат с подходящими контрольными последовательностями.",high:"Повышенное числовое отклонение. Следует изучить состав последовательности, контекст образца и технические факторы.",critical:"Очень высокое числовое отклонение в рамках этой модели. Требуются независимый анализ и валидация."}},
+zh:{
+title:"DDI-16 计算器",btnArticle:"阅读文章",btnGithub:"获取代码",
+subtitle:"二核苷酸分布指数——定量评估 DNA 序列中的二核苷酸分布。",inputTitle:"输入 DNA 序列",placeholder:"示例：ATGCGTACGTTAGCC",calcBtn:"计算 DDI-16",scoreLabel:"DDI-16：",detailsTitle:"16 种配对明细",thPair:"配对",thObserved:"观测值",thExpected:"期望值",thDelta:"偏差",chartTitle:"偏差图表",dnaTitle:"序列可视化",notice:"二核苷酸分布研究指标。DDI-16 本身不是经过验证的辐射暴露检测、诊断工具或 DNA 损伤证据；解释结果需要对照样本和实验验证。",
+errors:{empty:"序列为空。",invalid:"无效字符。仅允许 A、C、G、T。",short:"序列过短（至少需要 2 个碱基）。"},
+interp:{title:"结果解释",low:"根据当前计算模型，数值偏差较低；这不能证明不存在辐射效应。",moderate:"数值偏差处于中间水平。请与适当的对照序列比较。",high:"数值偏差较高。建议检查序列组成、样本背景和技术因素。",critical:"根据当前模型，数值偏差很高。需要独立分析和验证。"}}
+};
+let lang="ru",last=null;
+const $=id=>document.getElementById(id);
+function validate(raw){const s=raw.toUpperCase().replace(/\s+/g,"");if(!s)throw Error(I18N[lang].errors.empty);if(!/^[ACGT]+$/.test(s))throw Error(I18N[lang].errors.invalid);if(s.length<2)throw Error(I18N[lang].errors.short);return s;}
+function calculate(raw){
+ const seq=validate(raw),n=seq.length-1,counts=Object.fromEntries(PAIRS.map(p=>[p,0]));
+ for(let i=0;i<n;i++)counts[seq.slice(i,i+2)]++;
+ const base={A:0,C:0,G:0,T:0};for(const c of seq)base[c]++;
+ const freq=Object.fromEntries(Object.keys(base).map(k=>[k,base[k]/seq.length]));
+ const observed={},expected={},delta={};let score=0;
+ for(const p of PAIRS){observed[p]=counts[p]/n;expected[p]=freq[p[0]]*freq[p[1]];delta[p]=observed[p]-expected[p];score+=Math.abs(delta[p]);}
+ return{seq,counts,observed,expected,delta,score};
+}
+function classify(v){return v<THRESHOLDS.low?"low":v<THRESHOLDS.moderate?"moderate":v<THRESHOLDS.high?"high":"critical";}
+function svgEl(tag,attrs,text){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
+function renderDNA(seq){
+ const svg=$("dnaSvg");svg.innerHTML="";const w=320,row=28,top=40,h=Math.max(400,seq.length*row+80),cx=160,amp=70,phase=2*Math.PI/10;
+ svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ for(let strand=0;strand<2;strand++){let d="";for(let i=0;i<seq.length;i++){const x=cx+(strand===0?1:-1)*amp*Math.sin(i*phase),y=top+i*row;d+=(i?"L":"M")+x.toFixed(2)+","+y.toFixed(2)+" ";}svg.appendChild(svgEl("path",{d,fill:"none",stroke:strand===0?"#58a6ff":"#8b949e","stroke-width":3,"stroke-opacity":.7}));}
+ for(let i=0;i<seq.length;i++){
+  const y=top+i*row,x1=cx+amp*Math.sin(i*phase),x2=cx-amp*Math.sin(i*phase),b=seq[i],c=COMPLEMENT[b];
+  svg.appendChild(svgEl("line",{x1,y1:y,x2,y2:y,stroke:"#30363d","stroke-width":2}));
+  [[x1,b],[x2,c]].forEach(([x,base])=>{svg.appendChild(svgEl("circle",{cx:x,cy:y,r:9,fill:COLORS[base],stroke:"#0d1117","stroke-width":1.5}));svg.appendChild(svgEl("text",{x,y:y+3.5,"text-anchor":"middle","font-size":9,"font-family":"monospace",fill:"#0d1117","font-weight":700},base));});
+  if(i%5===0)svg.appendChild(svgEl("text",{x:10,y:y+3.5,"font-size":9,fill:"#8b949e","font-family":"monospace"},String(i+1)));
+ }
+}
+function renderChart(delta){
+ const chart=$("chart");chart.innerHTML="";let max=Math.max(...PAIRS.map(p=>Math.abs(delta[p])));if(!max)max=1;
+ PAIRS.forEach(p=>{const d=delta[p],col=document.createElement("div");col.className="bar-col";const val=document.createElement("div");val.className="bar-value";val.textContent=(d>=0?"+":"")+d.toFixed(3);const bar=document.createElement("div");bar.className="bar "+(d>=0?"pos":"neg");bar.style.height=Math.max(2,Math.abs(d)/max*145)+"px";const label=document.createElement("div");label.className="bar-label";label.textContent=p;col.append(val,bar,label);chart.appendChild(col);});
+}
+function render(r){
+ $("resultBox").classList.remove("hidden");$("errorBox").classList.add("hidden");$("scoreValue").textContent=r.score.toFixed(4);renderDNA(r.seq);renderChart(r.delta);
+ const body=$("tableBody");body.innerHTML="";
+ PAIRS.forEach(p=>{const tr=document.createElement("tr");const vals=[p,r.observed[p].toFixed(4),r.expected[p].toFixed(4),(r.delta[p]>=0?"+":"")+r.delta[p].toFixed(4)];vals.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===3)td.className=r.delta[p]>=0?"delta-pos":"delta-neg";tr.appendChild(td);});body.appendChild(tr);});
+ const level=classify(r.score),t=I18N[lang].interp,box=$("interpretation");box.className="interpretation "+level;box.classList.remove("hidden");$("interpTitle").textContent=t.title;$("interpText").textContent=t[level];
+}
+function translate(next){
+ lang=next;document.documentElement.lang=next==="zh"?"zh":next.split("-")[0];
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(I18N[lang][k])el.textContent=I18N[lang][k];});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(I18N[lang][k])el.placeholder=I18N[lang][k];});
+ document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+ if(last)render(last);
+}
+$("calcBtn").addEventListener("click",()=>{try{last=calculate($("seqInput").value);render(last);}catch(e){$("resultBox").classList.add("hidden");$("errorBox").textContent=e.message;$("errorBox").classList.remove("hidden");last=null;}});
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>translate(b.dataset.lang)));
+translate("ru");
+try{last=calculate($("seqInput").value);render(last);}catch(e){$("errorBox").textContent=e.message;$("errorBox").classList.remove("hidden");}
 </script>
-
 </body>
 </html>
